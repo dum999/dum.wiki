@@ -23,4 +23,7 @@ Modules
 * Dynamics
 
 Units
-meters-kilogram-second (MKS) units.
+* meters-kilogram-second (MKS) units.
+* moving shapes between 0.1 and 10 meters.
+* uses radians for angles.
+
