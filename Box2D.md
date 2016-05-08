@@ -55,23 +55,23 @@ Workd
 * Dynamic Body
     * Define a body with position
 
-        b2BodyDef bodyDef;
-        bodyDef.type = b2_dynamicBody;
-        bodyDef.position.Set(0.0f, 4.0f);
+            b2BodyDef bodyDef;
+            bodyDef.type = b2_dynamicBody;
+            bodyDef.position.Set(0.0f, 4.0f);
 
     * Use the world object to create the body.
 
-        b2Body* body = world.CreateBody(&bodyDef);
+            b2Body* body = world.CreateBody(&bodyDef);
 
     * Define fixtures with a shape
 
-        b2PolygonShape dynamicBox;
-        dynamicBox.SetAsBox(1.0f, 1.0f);
-        b2FixtureDef fixtureDef;
-        fixtureDef.shape = &dynamicBox;
-        fixtureDef.density = 1.0f;
-        fixtureDef.friction = 0.3f;
+            b2PolygonShape dynamicBox;
+            dynamicBox.SetAsBox(1.0f, 1.0f);
+            b2FixtureDef fixtureDef;
+            fixtureDef.shape = &dynamicBox;
+            fixtureDef.density = 1.0f;
+            fixtureDef.friction = 0.3f;
 
     * Create fixtures on the body.
 
-        body->CreateFixture(&fixtureDef);
+            body->CreateFixture(&fixtureDef);
