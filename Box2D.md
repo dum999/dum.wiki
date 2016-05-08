@@ -79,8 +79,8 @@ Hello World
 * Simulating the World
 
         float32 timeStep = 1.0f / 60.0f;
-        int32 velocityIterations = 6;
-        int32 positionIterations = 2;
+        int32 velocityIterations = 6; //Max 8
+        int32 positionIterations = 2; //Max 3
         for (int32 i = 0; i < 60; ++i)
         {
             world.Step(timeStep, velocityIterations, positionIterations);
