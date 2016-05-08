@@ -27,7 +27,7 @@ Units
 * moving shapes between 0.1 and 10 meters.
 * uses radians for angles.
 
-Workd
+Hello World
 * Gravity vector
 
         b2Vec2 gravity(0.0f, -10.0f);
@@ -75,3 +75,16 @@ Workd
     * Create fixtures on the body.
 
             body->CreateFixture(&fixtureDef);
+
+* Simulating the World
+
+        float32 timeStep = 1.0f / 60.0f;
+        int32 velocityIterations = 6;
+        int32 positionIterations = 2;
+        for (int32 i = 0; i < 60; ++i)
+        {
+            world.Step(timeStep, velocityIterations, positionIterations);
+            b2Vec2 position = body->GetPosition();
+            float32 angle = body->GetAngle();
+            printf("%4.2f %4.2f %4.2f\n", position.x, position.y, angle);
+        }
