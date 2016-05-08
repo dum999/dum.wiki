@@ -88,3 +88,65 @@ Hello World
             float32 angle = body->GetAngle();
             printf("%4.2f %4.2f %4.2f\n", position.x, position.y, angle);
         }
+
+Shapes
+* Circle Shapes
+
+        b2CircleShape circle;
+        circle.m_p.Set(2.0f, 3.0f);
+        circle.m_radius = 0.5f;
+
+* Polygon Shapes
+
+        // This defines a triangle in CCW order.
+        b2Vec2 vertices[3];
+        vertices[0].Set(0.0f, 0.0f);
+        vertices[1].Set(1.0f, 0.0f);
+        vertices[2].Set(0.0f, 1.0f);
+        int32 count = 3;
+        b2PolygonShape polygon;
+        polygon.Set(vertices, count);
+
+        //boxes
+        void SetAsBox(float32 hx, float32 hy);
+        void SetAsBox(float32 hx, float32 hy, const b2Vec2& center, float32 angle);
+
+* Edge Shapes
+
+        // This an edge shape.
+        b2Vec2 v1(0.0f, 0.0f);
+        b2Vec2 v2(1.0f, 0.0f);
+        b2EdgeShape edge;
+        edge.Set(v1, v2);
+
+        // This is an edge shape with ghost vertices.
+        b2Vec2 v0(1.7f, 0.0f);
+        b2Vec2 v1(1.0f, 0.25f);
+        b2Vec2 v2(0.0f, 0.0f);
+        b2Vec2 v3(-1.7f, 0.4f);
+        b2EdgeShape edge;
+        edge.Set(v1, v2);
+        edge.m_hasVertex0 = true;
+        edge.m_hasVertex3 = true;
+        edge.m_vertex0 = v0;
+        edge.m_vertex3 = v3;
+
+* Chain Shapes
+
+        // This a chain shape with isolated vertices
+        b2Vec2 vs[4];
+        vs[0].Set(1.7f, 0.0f);
+        vs[1].Set(1.0f, 0.25f);
+        vs[2].Set(0.0f, 0.0f);
+        vs[3].Set(-1.7f, 0.4f);
+        b2ChainShape chain;
+        chain.CreateChain(vs, 4);
+
+        // Install ghost vertices
+        chain.SetPrevVertex(b2Vec2(3.0f, 1.0f));
+        chain.SetNextVertex(b2Vec2(-2.0f, 0.0f));
+
+        // Create a loop. The first and last vertices are connected.
+        b2ChainShape chain;
+        chain.CreateLoop(vs, 4);
+
